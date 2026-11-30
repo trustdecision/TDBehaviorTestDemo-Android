@@ -23,4 +23,11 @@ internal object DemoConfig {
     const val HTTP_TIMEOUT_MS = 15_000
 
     val RISK_URL = "https://${COUNTRY}.apitd.net/device/v3"
+    private val LIVENESS_DATA_CENTER = when (COUNTRY.lowercase()) {
+        "idna" -> "id"
+        "sg", "id" -> COUNTRY.lowercase()
+        else -> "sg"
+    }
+    val LIVENESS_LICENSE_URL =
+        "https://${LIVENESS_DATA_CENTER}-credit.apitd.net/verification/kyc/sdk/liveness/license/v1"
 }

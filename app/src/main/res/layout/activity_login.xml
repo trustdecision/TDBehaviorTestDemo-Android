@@ -141,6 +141,18 @@
                 android:textColor="@color/td_blue"
                 android:textSize="16sp"
                 android:textStyle="bold" />
+
+            <Button
+                android:id="@+id/face_recognition_button"
+                android:layout_width="match_parent"
+                android:layout_height="52dp"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_secondary_button"
+                android:text="@string/face_recognition_entry"
+                android:textAllCaps="false"
+                android:textColor="@color/td_blue"
+                android:textSize="16sp"
+                android:textStyle="bold" />
         </LinearLayout>
 
         <TextView

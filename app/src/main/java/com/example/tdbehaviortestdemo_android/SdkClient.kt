@@ -55,6 +55,10 @@ internal object SdkClient {
                 .partner(DemoConfig.PARTNER)
                 .appKey(DemoConfig.APP_KEY)
                 .dataCenter(DemoConfig.COUNTRY)
+                .language("en")
+                .showReadyPage(false)
+                .showSuccessResultPage(false)
+                .showFailResultPage(false)
                 .behaviorHttpTimeOut(DemoConfig.BEHAVIOR_HTTP_TIMEOUT_SECONDS)
             TDRisk.initWithOptions(context.applicationContext, riskBuilder)
             TDBehavior.start()
@@ -99,6 +103,46 @@ internal object SdkClient {
                     throw IllegalStateException("The SDK returned an empty black box.")
                 }
                 queryRisk(blackBox, behavior)
+            }
+            mainHandler.post { callback(result) }
+        }
+    }
+
+    fun requestLivenessLicense(callback: (Result<String>) -> Unit) {
+        executor.execute {
+            val result = runCatching {
+                val url = URL(
+                    "${DemoConfig.LIVENESS_LICENSE_URL}" +
+                        "?partner_code=${encode(DemoConfig.PARTNER)}" +
+                        "&partner_key=${encode(DemoConfig.PARTNER_KEY)}"
+                )
+                val connection = (url.openConnection() as HttpURLConnection).apply {
+                    requestMethod = "POST"
+                    connectTimeout = DemoConfig.HTTP_TIMEOUT_MS
+                    readTimeout = DemoConfig.HTTP_TIMEOUT_MS
+                    doOutput = true
+                    setRequestProperty("Content-Type", "application/json; charset=UTF-8")
+                    setRequestProperty("Accept", "application/json")
+                }
+                try {
+                    val body = JSONObject().put("session_duration", "86400").toString()
+                    connection.outputStream.use { output ->
+                        output.write(body.toByteArray(StandardCharsets.UTF_8))
+                    }
+                    val status = connection.responseCode
+                    val response = readText(
+                        if (status in 200..299) connection.inputStream else connection.errorStream
+                    )
+                    if (status !in 200..299) {
+                        throw IllegalStateException("Liveness license service returned HTTP $status.")
+                    }
+                    JSONObject(response).optString("license").takeIf { it.isNotBlank() }
+                        ?: throw IllegalStateException(
+                            "The liveness server returned an empty license."
+                        )
+                } finally {
+                    connection.disconnect()
+                }
             }
             mainHandler.post { callback(result) }
         }

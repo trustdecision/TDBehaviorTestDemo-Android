@@ -343,7 +343,13 @@ abstract class BaseAuthActivity : Activity() {
         dialog.show()
     }
 
-    private fun showScrollableResult(title: String, content: String) {
+    protected fun showScrollableResult(
+        title: String,
+        content: String,
+        positiveButtonText: String = getString(R.string.done),
+        cancelable: Boolean = true,
+        onConfirmed: (() -> Unit)? = null
+    ) {
         val density = resources.displayMetrics.density
         val resultText = TextView(this).apply {
             text = content
@@ -361,7 +367,8 @@ abstract class BaseAuthActivity : Activity() {
         resultDialog = AlertDialog.Builder(this)
             .setTitle(title)
             .setView(scrollView)
-            .setPositiveButton(R.string.done, null)
+            .setCancelable(cancelable)
+            .setPositiveButton(positiveButtonText) { _, _ -> onConfirmed?.invoke() }
             .create()
             .also { dialog ->
                 dialog.setOnDismissListener {

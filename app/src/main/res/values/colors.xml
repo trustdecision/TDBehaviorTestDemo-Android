@@ -10,4 +10,8 @@
     <color name="ticket_orange">#FF8A1F</color>
     <color name="ticket_green">#24B47E</color>
     <color name="ticket_surface">#F3F5F7</color>
+    <color name="face_ready_background">#F7F8F9</color>
+    <color name="face_ready_hint">#828292</color>
+    <color name="face_ready_green">#12B455</color>
+    <color name="face_ready_green_border">#97DCB3</color>
 </resources>

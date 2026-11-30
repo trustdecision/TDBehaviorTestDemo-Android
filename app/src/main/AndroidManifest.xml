@@ -37,6 +37,11 @@
             android:label="@string/confirm_order"
             android:theme="@style/Theme.TDBehaviorTestDemoAndroid" />
         <activity
+            android:name=".FaceReadyActivity"
+            android:exported="false"
+            android:screenOrientation="portrait"
+            android:theme="@style/Theme.TDBehaviorTestDemoAndroid" />
+        <activity
             android:name=".ResetActivity"
             android:excludeFromRecents="true"
             android:exported="true"
