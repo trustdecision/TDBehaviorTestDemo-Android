@@ -1,0 +1,49 @@
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.android)
+}
+
+android {
+    namespace 'com.TrustDecision.TDBehaviorTestDemo'
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.TrustDecision.TDBehaviorTestDemo"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+
+        // 本 Demo 固定调试 SaaS 源码；本地 Tdbehavior 同时提供 saas/paas 两个维度。
+        missingDimensionStrategy 'sdkType', 'saas'
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_11
+        targetCompatibility JavaVersion.VERSION_11
+    }
+    kotlinOptions {
+        jvmTarget = '11'
+    }
+}
+
+dependencies {
+    implementation(project(':Tdbehavior')) {
+        // Tdbehavior 源码仅使用旧 support annotation；宿主为 AndroidX，不能把
+        // appcompat/support-v4 传递进来，否则 appComponentFactory 会冲突。
+        exclude group: 'com.android.support'
+    }
+    implementation 'com.trustdecision.android:mobrisk:5.2.4'
+    implementation libs.androidx.core.ktx
+    testImplementation libs.junit
+    androidTestImplementation libs.androidx.junit
+    androidTestImplementation libs.androidx.espresso.core
+}
