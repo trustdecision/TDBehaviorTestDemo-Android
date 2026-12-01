@@ -375,6 +375,13 @@ abstract class BaseAuthActivity : Activity() {
                     if (resultDialog === dialog) resultDialog = null
                 }
                 dialog.show()
+                // AlertDialog 会根据系统主题把按钮文案自动转换为全大写。
+                // iOS 结果页保留传入文案的大小写；这里关闭转换，确保自动化脚本
+                // 在两端都能稳定匹配 "Confirm" 和 "Done"。
+                dialog.getButton(AlertDialog.BUTTON_POSITIVE).apply {
+                    isAllCaps = false
+                    text = positiveButtonText
+                }
             }
     }
 

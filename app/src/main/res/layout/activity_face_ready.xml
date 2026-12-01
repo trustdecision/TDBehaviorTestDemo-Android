@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/face_ready_background"
+    android:background="@color/white"
     android:fillViewport="true">
 
     <LinearLayout
@@ -37,12 +37,12 @@
             android:text="@string/face_ready_title"
             android:textColor="@android:color/black"
             android:textSize="32sp"
-            android:textStyle="bold" />
+            android:translationX="15dp" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="6dp"
             android:gravity="center"
             android:text="@string/face_ready_subtitle"
             android:textColor="@android:color/black"
@@ -51,9 +51,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="43dp"
-            android:layout_marginTop="49dp"
-            android:layout_marginEnd="33dp"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="56dp"
+            android:layout_marginEnd="30dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -66,7 +66,7 @@
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/face_ready_tip_1"
                 android:textColor="@color/face_ready_hint"
@@ -76,9 +76,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="43dp"
-            android:layout_marginTop="17dp"
-            android:layout_marginEnd="33dp"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="30dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -91,7 +91,7 @@
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/face_ready_tip_2"
                 android:textColor="@color/face_ready_hint"
@@ -101,9 +101,9 @@
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="43dp"
-            android:layout_marginTop="17dp"
-            android:layout_marginEnd="33dp"
+            android:layout_marginStart="60dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginEnd="30dp"
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
@@ -116,7 +116,7 @@
             <TextView
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="7dp"
+                android:layout_marginStart="10dp"
                 android:layout_weight="1"
                 android:text="@string/face_ready_tip_3"
                 android:textColor="@color/face_ready_hint"
@@ -128,7 +128,7 @@
             android:layout_width="match_parent"
             android:layout_height="44dp"
             android:layout_marginStart="46dp"
-            android:layout_marginTop="70dp"
+            android:layout_marginTop="48dp"
             android:layout_marginEnd="46dp"
             android:background="@drawable/bg_face_ready_start"
             android:text="@string/face_ready_start"
@@ -136,10 +136,23 @@
             android:textColor="@color/white"
             android:textSize="16sp" />
 
+        <Button
+            android:id="@+id/face_replay_attack_button"
+            android:layout_width="match_parent"
+            android:layout_height="44dp"
+            android:layout_marginStart="46dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginEnd="46dp"
+            android:background="@drawable/bg_face_ready_replay"
+            android:text="@string/face_ready_replay_attack"
+            android:textAllCaps="false"
+            android:textColor="#D92D20"
+            android:textSize="16sp" />
+
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginTop="19dp"
+            android:layout_marginTop="12dp"
             android:text="@string/face_ready_powered_by"
             android:textColor="@color/face_ready_hint"
             android:textSize="12sp" />

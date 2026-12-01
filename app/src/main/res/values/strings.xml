@@ -34,6 +34,7 @@
     <string name="face_ready_tip_2">No accessories: glasses, mask, hat, etc</string>
     <string name="face_ready_tip_3">Camera at eye level</string>
     <string name="face_ready_start">Start</string>
+    <string name="face_ready_replay_attack">Replay Attack Test</string>
     <string name="face_ready_preparing">Preparing…</string>
     <string name="face_ready_powered_by">Powered by TrustDecision</string>
     <string name="face_license_error_title">Unable to start face recognition</string>

@@ -13,6 +13,7 @@ import org.json.JSONTokener
 
 class FaceReadyActivity : BaseAuthActivity() {
     private lateinit var startButton: Button
+    private lateinit var replayAttackButton: Button
     private var livenessLicense: String? = null
     private var loading = false
     private var pendingLivenessTitle: String? = null
@@ -26,13 +27,22 @@ class FaceReadyActivity : BaseAuthActivity() {
 
         findViewById<ImageButton>(R.id.face_close_button).setOnClickListener { finish() }
         startButton = findViewById(R.id.face_start_button)
-        startButton.setOnClickListener { startLiveness() }
+        replayAttackButton = findViewById(R.id.face_replay_attack_button)
+        startButton.setOnClickListener {
+            VideoOutputHook.stopHook()
+            startLiveness()
+        }
+        replayAttackButton.setOnClickListener {
+            VideoOutputHook.startHook(this)
+            startLiveness()
+        }
     }
 
     private fun startLiveness() {
         if (loading) return
         loading = true
         startButton.isEnabled = false
+        replayAttackButton.isEnabled = false
         startButton.text = getString(R.string.face_ready_preparing)
 
         livenessLicense?.let {
@@ -47,6 +57,7 @@ class FaceReadyActivity : BaseAuthActivity() {
                     showLiveness(it)
                 },
                 onFailure = {
+                    VideoOutputHook.stopHook()
                     restoreStartButton()
                     AlertDialog.Builder(this)
                         .setTitle(R.string.face_license_error_title)
@@ -90,6 +101,7 @@ class FaceReadyActivity : BaseAuthActivity() {
 
     private fun finishLivenessAndShowResult(title: String, content: String, riskTitle: String) {
         runOnUiThread {
+            VideoOutputHook.stopHook()
             if (isFinishing || isDestroyed) return@runOnUiThread
             restoreStartButton()
             pendingLivenessTitle = title
@@ -148,7 +160,13 @@ class FaceReadyActivity : BaseAuthActivity() {
     private fun restoreStartButton() {
         loading = false
         startButton.isEnabled = true
+        replayAttackButton.isEnabled = true
         startButton.text = getString(R.string.face_ready_start)
+    }
+
+    override fun onDestroy() {
+        VideoOutputHook.stopHook()
+        super.onDestroy()
     }
 
     private companion object {
