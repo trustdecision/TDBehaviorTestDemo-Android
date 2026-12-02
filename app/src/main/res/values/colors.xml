@@ -14,4 +14,9 @@
     <color name="face_ready_hint">#828292</color>
     <color name="face_ready_green">#12B455</color>
     <color name="face_ready_green_border">#97DCB3</color>
+    <color name="performance_navy">#102A56</color>
+    <color name="performance_blue_soft">#EAF2FF</color>
+    <color name="performance_green">#067647</color>
+    <color name="performance_green_soft">#ECFDF3</color>
+    <color name="performance_surface">#FFFFFFFF</color>
 </resources>

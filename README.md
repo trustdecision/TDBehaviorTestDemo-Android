@@ -34,6 +34,16 @@ const val COUNTRY = ""
 | **按键精灵**version:v5.1.0下载地址：[https://download.myanjian.com](https://download.myanjian.com/) | abnormal_touch | ✅ | 使用 按键精灵手机助手 ([https://download.myanjian.com](https://download.myanjian.com/) v5.2.2) 版本打包 rapid_touch-repeat_touh-abnormal_touch.txt 成小精灵 rapid_touch-repeat_touh-abnormal_touch.apk将 rapid_touch-repeat_touh-abnormal_touch.apk 安装到Android 手机上，点击运行 rapid_touch-repeat_touh-abnormal_touch.apk；小精灵 rapid_touch-repeat_touh-abnormal_touch.apk 自动化执行完成后，behavior_risk_label 触发了abnormal_touch； |  | 触发了abnormal_touch![img](https://alidocs.dingtalk.com/core/api/resources/img/5eecdaf48460cde513c0eb6e8d12a6014f419e889e68153a75b8339e1c4c2483ae8b6c4ee714dcdd8d68742cd653602a0d50ecb3f30f832eef6fcfae48361c178c37b2fc24376c3746b2c3604bff5ece91f284fbbbd0d80a44072c8e72bbffc0?tmpCode=8160950c-fe4a-4a74-b6c7-5e5cd74196a3) | 1.使用本工具的所有场景 |
 | **按键精灵**version:v5.1.0下载地址：[https://download.myanjian.com](https://download.myanjian.com/) | stationary_face | ✅ | 使用 按键精灵手机助手 ([https://download.myanjian.com](https://download.myanjian.com/) v5.2.2) 版本打包 stationary_face-same_touch-center_touch-abnormal_touch.txt 成小精灵 stationary_face-same_touch-center_touch-abnormal_touch.apk 将 stationary_face-same_touch-center_touch-abnormal_touch.apk 安装到Android 手机上，点击运行 stationary_face-same_touch-center_touch-abnormal_touch.apk；小精灵 stationary_face-same_touch-center_touch-abnormal_touch.apk 自动化执行完成后，behavior_risk_label 触发了stationary_face； |  | 触发了stationary_face![img](https://alidocs.dingtalk.com/core/api/resources/img/5eecdaf48460cde513c0eb6e8d12a6014f419e889e68153a75b8339e1c4c2483ae8b6c4ee714dcdd8d68742cd653602aaac77b6f1abe50df3a5825091ea369f22af1de07f3d51f5db67c890bd1f80c14be7b55ade97a1050ca3be28a7fa4a4ff?tmpCode=8160950c-fe4a-4a74-b6c7-5e5cd74196a3) | 1.通过注入人脸攻击视频绕过人脸识别SDK的场景 |
 
+## Performance Lab
+
+首页新增独立的 **Performance Lab** 入口，不改变登录、注册、抢票和人脸识别原有流程。点击 **Run Full Performance Test** 后，会以接近真人的操作节奏依次覆盖：
+
+- 触摸、滚动、滑动、屏幕边缘手势和双指缩放；
+- 文字输入、焦点切换、弹窗、页面切换和横竖屏切换；
+- 加速度计、陀螺仪、异常事件采集和最终 `collect()` 指标计算。
+
+界面实时显示 CPU 时间、App 实际占用内存的变化、慢帧和 `collect()` 耗时。完整 JSON 结果保存于应用私有目录 `files/performance_result.json`，也可以在界面点击 **View Detailed Results** 查看和复制。
+
 
 
 # **iOS**

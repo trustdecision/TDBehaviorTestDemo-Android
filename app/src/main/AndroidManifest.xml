@@ -42,6 +42,17 @@
             android:screenOrientation="portrait"
             android:theme="@style/Theme.TDBehaviorTestDemoAndroid" />
         <activity
+            android:name=".PerformanceLabActivity"
+            android:configChanges="orientation|screenSize|keyboardHidden"
+            android:exported="false"
+            android:screenOrientation="unspecified"
+            android:theme="@style/Theme.TDBehaviorTestDemoAndroid" />
+        <activity
+            android:name=".PerformanceDetailActivity"
+            android:exported="false"
+            android:screenOrientation="unspecified"
+            android:theme="@style/Theme.TDBehaviorTestDemoAndroid" />
+        <activity
             android:name=".ResetActivity"
             android:excludeFromRecents="true"
             android:exported="true"

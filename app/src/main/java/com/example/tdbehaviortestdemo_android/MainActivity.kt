@@ -26,6 +26,7 @@ class MainActivity : BaseAuthActivity() {
         val register = findViewById<Button>(R.id.register_button)
         val ticketRush = findViewById<Button>(R.id.ticket_rush_button)
         val faceRecognition = findViewById<Button>(R.id.face_recognition_button)
+        val performanceLab = findViewById<Button>(R.id.performance_lab_button)
 
         if (resettingUi) {
             account.text?.clear()
@@ -46,6 +47,9 @@ class MainActivity : BaseAuthActivity() {
         faceRecognition.setOnClickListener {
             startActivity(Intent(this, FaceReadyActivity::class.java))
         }
+        performanceLab.setOnClickListener {
+            startActivity(Intent(this, PerformanceLabActivity::class.java))
+        }
 
         fun attemptLogin() {
             val validation = FormValidator.login(
@@ -62,7 +66,8 @@ class MainActivity : BaseAuthActivity() {
                 "Login successful · Risk result",
                 register,
                 ticketRush,
-                faceRecognition
+                faceRecognition,
+                performanceLab
             )
         }
 
